@@ -1,18 +1,22 @@
 #!/usr/bin/env bash
-# Creates the ledger files for a service, or one aspect file inside it.
-# Usage: init.sh <project> <service> [aspect]
+# Creates the ledger files for a service, or starts a design or implementation layer.
+# Usage: init.sh <project> <service> [design|architecture]
 # Never overwrites an existing file. SDW_ROOT overrides the ledger root.
 set -euo pipefail
 
 if [ $# -lt 2 ] || [ $# -gt 3 ]; then
-  echo "usage: init.sh <project> <service> [aspect]" >&2
+  echo "usage: init.sh <project> <service> [design|architecture]" >&2
   exit 2
 fi
 
 root="${SDW_ROOT:-$HOME/vaults/sdw}"
 project="$1"
 service="$2"
-aspect="${3:-}"
+layer="${3:-}"
+case "$layer" in
+  ""|design|architecture) ;;
+  *) echo "unknown layer: $layer (expected design or architecture)" >&2; exit 2 ;;
+esac
 dir="$root/$project/$service"
 
 legend='IDs: D = decision; Q = Question, AD = agent decision
@@ -38,23 +42,6 @@ create() {
 }
 
 mkdir -p "$dir"
-
-if [ -n "$aspect" ]; then
-  create "$dir/$aspect.md" <<EOF
-# $aspect
-
-Aspect of $service. Read \`glossary.md\` first.
-
-$legend
-
-## Design
-
-## Implementation
-
-$sections
-EOF
-  exit 0
-fi
 
 create "$dir/service.md" <<EOF
 # $service
@@ -100,3 +87,11 @@ create "$dir/parked.md" <<'EOF'
 
 Questions that belong to a later phase. A fact that only matters to one of them sits under it.
 EOF
+
+if [ -n "$layer" ]; then
+  create "$dir/$layer.md" <<EOF
+# ${layer^}
+
+$legend
+EOF
+fi

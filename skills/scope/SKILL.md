@@ -5,7 +5,7 @@ description: Build a mental model of a new digital service with the user in thre
 
 Scoping gives the user a clear mental model of a service before anyone plans or codes. You research and draft. The user decides.
 
-On invocation, look for the service's ledger folder. If it exists, read it and resume at the first open line. If not, run `init.sh <project> <service>` from this skill's folder to create it, then start the service phase. `init.sh <project> <service> <aspect>` adds an aspect file. The script never overwrites a file.
+On invocation, look for the service's ledger folder. If it exists, read it and resume at the first open line. If not, run `init.sh <project> <service>` from this skill's folder to create it, then start the service phase. When design or implementation starts, run the same command with a third argument, `design` or `architecture`, to create that layer’s file. The script never overwrites a file.
 
 ## Terms
 
@@ -32,6 +32,8 @@ Research first. A fact the code, the data or a doc can give is never a question 
 
 A reply carries the few points that need the user's attention: what changed in the draft, the defaults you took, numbered so the user can veto by number, and the open decisions. Keep replies short. The ledger is not pasted into chat unless the user asks.
 
+In chat, a ledger line goes by a short name for what it says, with its id after it in parentheses, as in "Offers, not edits (D84)". Name each line of a range the same way.
+
 How to put a decision to the user depends on its kind.
 
 - An obvious decision gets one recommendation and its reason.
@@ -40,8 +42,8 @@ How to put a decision to the user depends on its kind.
 
 ## Ledger
 
-State lives at `~/vaults/sdw/<project>/<service>/`. `service.md` holds the service layer and the aspect list. `<aspect>.md` holds design and implementation for one aspect. `glossary.md` holds the service's terms, and `service.md` points to it on its first line. `parked.md` holds the parked questions, each with the facts that only matter to it.
+`~/vaults/sdw/` is the root for all service definitions. Each project has a directory there, with one ledger folder per service, for example `~/vaults/sdw/connectlyai/knowledge-base-management/`. `service.md` holds the service layer and the aspect list. `design.md` holds design and `architecture.md` holds implementation, each with one heading per aspect as work on it starts. `glossary.md` holds the service's terms, and `service.md` points to it on its first line. `parked.md` holds the parked questions, each with the facts that only matter to it.
 
-`service.md` and each aspect file are one-line bullets under these headings: Open, Decided, Defaults, Facts. Ids are D for a decision, Q for a question and AD for an agent decision, which is a default. A number is never reused. Each file opens with this legend under the title, written as `IDs: D = decision; Q = Question, AD = agent decision`, then a line saying a gap means a line was dropped. A decided line that depends on others ends with "Depends on" and their ids. A fact carries a source that can be checked, and a claim without one stays out. No dates. The ledger says "the user", never "I" or "me", even when the user is the customer.
+Use one-line bullets under Open, Decided, Defaults, and Facts. In the design and implementation files, nest these sections under each aspect heading. Ids are D for a decision, Q for a question and AD for an agent decision, which is a default. A number is never reused. Each file opens with this legend under the title, written as `IDs: D = decision; Q = Question, AD = agent decision`, then a line saying a gap means a line was dropped. A decided line that depends on others ends with "Depends on" and their ids. A fact carries a source that can be checked, and a claim without one stays out. No dates. The ledger says "the user", never "I" or "me", even when the user is the customer.
 
 Write the ledger once per turn in which something was settled. Read it only when a session resumes. The user answers in chat and edits the files between sessions, never during one.
