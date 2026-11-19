@@ -4,6 +4,8 @@
 
 This repository publishes the `victorhsb-tools` Claude Code plugin and a marketplace of third-party skills. Edit slash commands in `commands/`, the Unslop output style in `output-styles/unslop.md`, and the bundled Jujutsu skill in `skills/jj-guide/`. Keep the skill’s entry point in `SKILL.md` and detailed procedures in `references/`.
 
+A second plugin, `team-implementation`, lives in `plugins/team-implementation/` with its own manifest, its skill in `skills/team-implementation/` and its agent definitions in `agents/`.
+
 The local plugin manifest is `.claude-plugin/plugin.json`. The marketplace catalog is `.claude-plugin/marketplace.json`. Third-party entries point to upstream directories pinned by commit SHA. When moving a pin, verify that every selected skill directory contains `SKILL.md` at the new commit. Follow the path-check example under “Maintaining this” in [README.md](README.md).
 
 ## Style and naming

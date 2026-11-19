@@ -1,0 +1,17 @@
+{
+  "name": "team-implementation",
+  "description": "Lead a team of named agents through a multi-part implementation: split the work by folder ownership, brief the team from one file, review each stage, verify the result, and split it into commits.",
+  "version": "1.0.0",
+  "author": {
+    "name": "victorhsb",
+    "url": "https://github.com/victorhsb"
+  },
+  "repository": "https://github.com/victorhsb/skills",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "teams",
+    "code-review",
+    "workflow"
+  ]
+}

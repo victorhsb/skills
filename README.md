@@ -1,6 +1,7 @@
 # skills
 
-This marketplace publishes one plugin, `victorhsb-tools`, for Claude Code and Codex. Both clients read
+This marketplace publishes two plugins. `victorhsb-tools` works in Claude Code and Codex.
+`team-implementation` is for Claude Code. Both clients read
 [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
 
 ## Install in Claude Code
@@ -46,6 +47,26 @@ appears as "Unslop". That name comes from the file's frontmatter `name`, not its
 what lands in `outputStyle` in settings. If you already keep a personal `output-styles/unslop.md`
 under `~/.claude`, delete it before installing this plugin so one "Unslop" does not shadow the other.
 
+## Included in team-implementation
+
+```
+/plugin install team-implementation@victorhsb-skills
+```
+
+The [team-implementation skill](plugins/team-implementation/skills/team-implementation/SKILL.md)
+makes the session the lead of a team of named agents. The lead splits a change by folder ownership,
+writes one shared brief, runs a review and fix loop after each stage, reviews the whole diff, reruns
+the checks and splits the result into commits. Invoke it with `/team-implementation:team-implementation`.
+
+The plugin ships two agent definitions that the skill spawns.
+
+| Agent | What it does |
+| --- | --- |
+| `team-implementation:implementer` | Builds one stage inside the folders it owns. Runs no mutating version control command. |
+| `team-implementation:reviewer` | Reviews a scope with the `code-review` skill. Its definition blocks the edit tools. |
+
+The reviewer calls the `code-review` and `security-review` skills that ship with Claude Code.
+
 ## Maintaining this
 
 For the repository layout, naming conventions, and what to include in a pull request, see the
@@ -67,11 +88,12 @@ claude plugin details victorhsb-tools
 
 When releasing plugin changes, bump `version` in both `.claude-plugin/plugin.json` and the
 `victorhsb-tools` entry in `.claude-plugin/marketplace.json`. The marketplace’s top-level
-`version` tracks the catalog separately.
+`version` tracks the catalog separately. `team-implementation` follows the same rule with
+`plugins/team-implementation/.claude-plugin/plugin.json` and its own marketplace entry.
 
 ## License
 
-[LICENSE](LICENSE) is MIT and covers what I wrote: `commands/`, the manifests, and this README.
+[LICENSE](LICENSE) is MIT and covers what I wrote: `commands/`, `plugins/`, the manifests, and this README.
 
 The Unslop output style adapts the `unslop` skill from cursor/plugins. Its upstream terms are
 unstated, and the MIT license here excludes the portions derived from that skill.
